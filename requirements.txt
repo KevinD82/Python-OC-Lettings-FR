@@ -1,3 +1,6 @@
 django==3.0
 flake8==3.7.0
+pytest==8.3.5
 pytest-django==3.9.0
+pytest-cov==5.0.0
+coverage==7.6.1
