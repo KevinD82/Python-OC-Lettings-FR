@@ -2,6 +2,7 @@
 
 from unittest.mock import patch
 
+import sentry_sdk
 from django.test import override_settings
 from django.urls import reverse
 
@@ -54,3 +55,9 @@ def test_custom_500(client):
     assert "500.html" in [template.name for template in response.templates]
     assert b"Internal server error" in response.content
     assert b"Back to home" in response.content
+
+
+def test_sentry_disabled(settings):
+    """Vérifie que Sentry est désactivé pendant les tests automatisés."""
+    assert settings.SENTRY_ENABLED is False
+    assert not sentry_sdk.is_initialized()

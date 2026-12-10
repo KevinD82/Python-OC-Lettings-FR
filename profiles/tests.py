@@ -1,7 +1,10 @@
 """Tests unitaires et d'intégration de l'application profiles."""
 
+from unittest.mock import patch
+
 import pytest
 from django.contrib.auth.models import User
+from django.test import override_settings
 from django.urls import reverse
 
 from .models import Profile
@@ -88,8 +91,56 @@ def test_profile_not_found(client):
     Paramètres :
         client : Client de test Django.
     """
-    response = client.get(
-        reverse("profiles:profile", kwargs={"username": "unknown_user"})
-    )
+    with patch("profiles.views.logger.warning") as mock_warning:
+        response = client.get(
+            reverse("profiles:profile", kwargs={"username": "unknown_user"})
+        )
 
     assert response.status_code == 404
+    mock_warning.assert_called_once_with("Requested profile not found")
+
+
+@pytest.mark.django_db
+@override_settings(DEBUG=False)
+def test_profiles_index_error(client):
+    """Vérifie la journalisation d'une erreur lors de l'affichage des profils.
+
+    Paramètres :
+        client : Client de test Django.
+    """
+    client.raise_request_exception = False
+
+    with patch(
+        "profiles.views.Profile.objects.all",
+        side_effect=RuntimeError("Database error"),
+    ):
+        with patch("profiles.views.logger.exception") as mock_exception:
+            response = client.get(reverse("profiles:index"))
+
+    assert response.status_code == 500
+    assert "500.html" in [t.name for t in response.templates]
+    mock_exception.assert_called_once_with("Error while displaying the profiles list")
+
+
+@pytest.mark.django_db
+@override_settings(DEBUG=False)
+def test_profile_detail_error(client):
+    """Vérifie la journalisation d'une erreur lors de l'affichage d'un profil.
+
+    Paramètres :
+        client : Client de test Django.
+    """
+    client.raise_request_exception = False
+
+    with patch(
+        "profiles.views.get_object_or_404",
+        side_effect=RuntimeError("Database error"),
+    ):
+        with patch("profiles.views.logger.exception") as mock_exception:
+            response = client.get(
+                reverse("profiles:profile", kwargs={"username": "testuser"})
+            )
+
+    assert response.status_code == 500
+    assert "500.html" in [t.name for t in response.templates]
+    mock_exception.assert_called_once_with("Error while displaying a profile")

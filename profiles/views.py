@@ -1,8 +1,13 @@
 """Vues de l'application de gestion des profils utilisateurs."""
 
+import logging
+
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
 from .models import Profile
+
+logger = logging.getLogger(__name__)
 
 
 def index(request):
@@ -14,10 +19,17 @@ def index(request):
     Retour :
         HttpResponse : La page contenant la liste des profils.
     """
-    profiles_list = Profile.objects.all()
-    context = {"profiles_list": profiles_list}
+    logger.info("Profiles list requested")
 
-    return render(request, "profiles/index.html", context)
+    try:
+        profiles_list = Profile.objects.all()
+        context = {"profiles_list": profiles_list}
+
+        return render(request, "profiles/index.html", context)
+
+    except Exception:
+        logger.exception("Error while displaying the profiles list")
+        raise
 
 
 def profile(request, username):
@@ -33,7 +45,18 @@ def profile(request, username):
     Exceptions :
         Http404 : Si le profil demandé n'existe pas.
     """
-    profile = get_object_or_404(Profile, user__username=username)
-    context = {"profile": profile}
+    logger.info("Profile details requested")
 
-    return render(request, "profiles/profile.html", context)
+    try:
+        profile = get_object_or_404(Profile, user__username=username)
+        context = {"profile": profile}
+
+        return render(request, "profiles/profile.html", context)
+
+    except Http404:
+        logger.warning("Requested profile not found")
+        raise
+
+    except Exception:
+        logger.exception("Error while displaying a profile")
+        raise

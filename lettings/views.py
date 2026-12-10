@@ -1,8 +1,13 @@
 """Vues de l'application de gestion des biens immobiliers en location."""
 
+import logging
+
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
 from .models import Letting
+
+logger = logging.getLogger(__name__)
 
 
 def index(request):
@@ -14,10 +19,17 @@ def index(request):
     Retour :
         HttpResponse : La page contenant la liste des locations.
     """
-    lettings_list = Letting.objects.all()
-    context = {"lettings_list": lettings_list}
+    logger.info("Lettings list requested")
 
-    return render(request, "lettings/index.html", context)
+    try:
+        lettings_list = Letting.objects.all()
+        context = {"lettings_list": lettings_list}
+
+        return render(request, "lettings/index.html", context)
+
+    except Exception:
+        logger.exception("Error while displaying the lettings list")
+        raise
 
 
 def letting(request, letting_id):
@@ -33,7 +45,18 @@ def letting(request, letting_id):
     Exceptions :
         Http404 : Si la location demandée n'existe pas.
     """
-    letting = get_object_or_404(Letting, id=letting_id)
-    context = {"title": letting.title, "address": letting.address}
+    logger.info("Letting details requested: ID=%s", letting_id)
 
-    return render(request, "lettings/letting.html", context)
+    try:
+        letting = get_object_or_404(Letting, id=letting_id)
+        context = {"title": letting.title, "address": letting.address}
+
+        return render(request, "lettings/letting.html", context)
+
+    except Http404:
+        logger.warning("Letting not found: ID=%s", letting_id)
+        raise
+
+    except Exception:
+        logger.exception("Error while displaying letting: ID=%s", letting_id)
+        raise
