@@ -1,5 +1,11 @@
-import os
+"""Configuration générale du projet Orange County Lettings.
 
+Ce module définit les applications installées, les middlewares,
+la base de données, les paramètres de sécurité, les templates
+ainsi que la gestion des fichiers statiques.
+"""
+
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
@@ -15,7 +21,7 @@ SECRET_KEY = "fp$9^593hsriajg$_%=5trot9g!1qa@ew(o-1#@=&4%=hp46(s"
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
 
 # Application definition

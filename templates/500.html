@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+
+{% block title %}Server error - Orange County Lettings{% endblock title %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container text-center py-5">
+        <h1 class="display-1 fw-bold text-primary">500</h1>
+        <h2>Internal server error</h2>
+
+        <p class="lead text-dark mb-4">
+            Something went wrong on our server.
+            Please try again later.
+        </p>
+
+        <a class="btn btn-primary" href="{% url 'index' %}">
+            Back to home
+        </a>
+    </div>
+</section>
+{% endblock content %}
