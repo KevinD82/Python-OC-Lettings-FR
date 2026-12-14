@@ -27,3 +27,6 @@ staticfiles/
 
 # Base de données locale
 oc-lettings-site.sqlite3
+
+# Configuration du pipeline CI/CD
+.github/
