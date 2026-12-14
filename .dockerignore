@@ -1,0 +1,29 @@
+# Dépôt Git
+.git
+.gitignore
+
+# Environnement virtuel Python
+venv/
+
+# Fichiers temporaires Python
+**/__pycache__/
+*.pyc
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Variables d'environnement
+.env
+.env.*
+
+# Fichiers statiques générés
+staticfiles/
+
+# Configuration de Visual Studio Code
+.vscode/
+
+# Base de données locale
+oc-lettings-site.sqlite3

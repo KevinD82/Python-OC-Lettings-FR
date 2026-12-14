@@ -35,6 +35,19 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Configuration de la sécurité en production
+
+SECURE_MODE = os.getenv("DJANGO_SECURE_MODE", "False").lower() == "true"
+
+SECURE_SSL_REDIRECT = SECURE_MODE
+SESSION_COOKIE_SECURE = SECURE_MODE
+CSRF_COOKIE_SECURE = SECURE_MODE
+
+SECURE_HSTS_SECONDS = 3600 if SECURE_MODE else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+
+SECURE_REFERRER_POLICY = "same-origin"
 
 # Application definition
 
@@ -52,6 +65,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -87,7 +101,10 @@ WSGI_APPLICATION = "oc_lettings_site.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.path.join(BASE_DIR, "oc-lettings-site.sqlite3"),
+        "NAME": os.getenv(
+            "DJANGO_DB_PATH",
+            os.path.join(BASE_DIR, "oc-lettings-site.sqlite3"),
+        ),
     }
 }
 
