@@ -20,6 +20,15 @@ jobs:
     container:
       image: python:3.8.10-slim
 
+    # Configurer un environnement réservé aux tests automatisés
+    env:
+      DJANGO_SECRET_KEY: "ci-test-only-not-for-production"
+      DJANGO_DEBUG: "False"
+      DJANGO_SECURE_MODE: "False"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+      SENTRY_ENABLED: "False"
+      SENTRY_ENVIRONMENT: "testing"
+
     steps:
 
       # Récupérer le code source du dépôt GitHub
