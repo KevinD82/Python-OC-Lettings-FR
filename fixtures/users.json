@@ -4,6 +4,9 @@
         "pk": 2,
         "fields": {
             "username": "4meRomance",
+            "first_name": "Emma",
+            "last_name": "Laurent",
+            "email": "emma.laurent@example.com",
             "password": "!",
             "is_superuser": false,
             "is_staff": false,
@@ -15,6 +18,9 @@
         "pk": 3,
         "fields": {
             "username": "AirWow",
+            "first_name": "Lucas",
+            "last_name": "Martin",
+            "email": "lucas.martin@example.com",
             "password": "!",
             "is_superuser": false,
             "is_staff": false,
@@ -26,6 +32,9 @@
         "pk": 4,
         "fields": {
             "username": "DavWin",
+            "first_name": "David",
+            "last_name": "Bernard",
+            "email": "david.bernard@example.com",
             "password": "!",
             "is_superuser": false,
             "is_staff": false,
@@ -37,6 +46,9 @@
         "pk": 5,
         "fields": {
             "username": "HeadlinesGazer",
+            "first_name": "Sophie",
+            "last_name": "Thomas",
+            "email": "sophie.thomas@example.com",
             "password": "!",
             "is_superuser": false,
             "is_staff": false,

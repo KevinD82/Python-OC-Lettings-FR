@@ -32,5 +32,5 @@ fi
 # Collecte des fichiers statiques
 python manage.py collectstatic --noinput
 
-# Démarrage du serveur Gunicorn
-exec gunicorn oc_lettings_site.wsgi:application --bind 0.0.0.0:8000
+# Démarrage du serveur Gunicorn sur le port fourni par l'hébergeur
+exec gunicorn oc_lettings_site.wsgi:application --bind "0.0.0.0:${PORT:-8000}"

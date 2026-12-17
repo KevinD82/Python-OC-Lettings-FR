@@ -38,6 +38,9 @@ ALLOWED_HOSTS = [
 # Configuration de la sécurité en production
 
 SECURE_MODE = os.getenv("DJANGO_SECURE_MODE", "False").lower() == "true"
+# Faire confiance au proxy HTTPS lorsque cette option est activee
+if os.getenv("DJANGO_TRUST_PROXY", "False").lower() == "true":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 SECURE_SSL_REDIRECT = SECURE_MODE
 SESSION_COOKIE_SECURE = SECURE_MODE
