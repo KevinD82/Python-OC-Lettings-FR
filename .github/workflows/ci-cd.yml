@@ -94,3 +94,26 @@ jobs:
       - name: Deconnexion de Docker Hub
         if: always()
         run: docker logout
+
+
+  # Job 3 : deployer automatiquement l'image sur Render
+  deploy:
+    name: Deploiement automatique sur Render
+    runs-on: ubuntu-latest
+
+    # Attendre la publication de l'image Docker
+    needs: build
+
+    # Deployer uniquement lors d'un push sur master
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+
+    steps:
+
+      - name: Declencher le deploiement Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          curl --fail --silent --show-error \
+            --get \
+            --data-urlencode "imgURL=docker.io/kevindelcroix/orange-county-lettings:${GITHUB_SHA}" \
+            --url "$RENDER_DEPLOY_HOOK_URL"

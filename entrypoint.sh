@@ -32,5 +32,13 @@ fi
 # Collecte des fichiers statiques
 python manage.py collectstatic --noinput
 
+# Test facultatif de la connexion a Sentry
+if [ "${SENTRY_TEST_ON_STARTUP:-False}" = "True" ]; then
+    echo "Test de la connexion a Sentry..."
+
+    python manage.py shell -c "import sentry_sdk; print('Sentry event ID:', sentry_sdk.capture_message('Test Sentry - Deploiement Render', level='error')); sentry_sdk.flush(timeout=5)" \
+        || echo "Le test Sentry a echoue."
+fi
+
 # Démarrage du serveur Gunicorn sur le port fourni par l'hébergeur
 exec gunicorn oc_lettings_site.wsgi:application --bind "0.0.0.0:${PORT:-8000}"
