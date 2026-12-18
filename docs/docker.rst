@@ -27,14 +27,21 @@ Conserver le chemin de base prévu dans le Dockerfile.
    docker volume create oc-lettings-data
    docker run --name oc-lettings-local -p 127.0.0.1:8000:8000 --env-file .env.docker -v oc-lettings-data:/app/data orange-county-lettings:local
 
-Ouvrir http://127.0.0.1:8000/. Pour utiliser l'image publiée :
+Ouvrir http://127.0.0.1:8000/.
+
+Utiliser l'image Docker Hub
+---------------------------
+
+Pour récupérer l'image publiée et lancer le site en une seule commande :
 
 .. code-block:: bash
 
-   docker pull kevindelcroix/orange-county-lettings:latest
+   docker run --pull always --rm --name oc-lettings-demo -p 127.0.0.1:8001:8000 --env-file .env.docker kevindelcroix/orange-county-lettings:latest
 
-Reprendre la commande docker run avec cette image. Choisir un autre nom,
-port et volume pour un deuxième conteneur.
+Ouvrir http://127.0.0.1:8001/.
+
+Pour arrêter le conteneur, utiliser Ctrl+C.
+Les modifications des données de ce conteneur de test ne sont pas conservées.
 
 Le script entrypoint.sh applique les migrations, charge les données si le
 marqueur d'initialisation est absent, sécurise les comptes, collecte les fichiers

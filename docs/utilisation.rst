@@ -12,3 +12,20 @@ de réservation, de paiement ni d'inscription publique.
 
 Des pages personnalisées s'affichent pour les erreurs 404 et 500 lorsque le mode
 debug est désactivé. Les profils étant publics, utiliser des données fictives.
+
+
+Exemples d'utilisation
+----------------------
+
+Consulter une location :
+
+#. Depuis l'accueil, cliquer sur Lettings.
+#. Sélectionner une location.
+#. Consulter son adresse.
+
+Ajouter une location :
+
+#. Se connecter à l'administration.
+#. Créer une adresse.
+#. Ajouter une location en sélectionnant cette adresse.
+#. Enregistrer et vérifier son affichage sur le site.

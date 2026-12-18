@@ -5,6 +5,7 @@ la base de données, les paramètres de sécurité, les templates,
 la gestion des fichiers statiques et la surveillance des erreurs.
 """
 
+import logging
 import os
 from pathlib import Path
 
@@ -209,7 +210,11 @@ if SENTRY_DSN and SENTRY_ENABLED:
         environment=os.getenv("SENTRY_ENVIRONMENT", "development"),
         integrations=[
             DjangoIntegration(),
-            LoggingIntegration(),
+            LoggingIntegration(
+                level=logging.INFO,
+                event_level=logging.ERROR,
+                breadcrumb_level=logging.INFO,
+            ),
         ],
         data_collection={"user_info": False},
     )

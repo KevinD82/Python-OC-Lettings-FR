@@ -41,6 +41,20 @@ python -m pytest --cov=. --cov-report=term-missing --cov-fail-under=81
 
 ## Déploiement
 
-GitHub Actions lance les tests, puis sur `master` publie l'image Docker et déclenche le déploiement sur Render. Sentry sert à suivre les erreurs.
+GitHub Actions exécute Flake8 et les tests à chaque push.
 
-Ce site est une démonstration : les versions de Python et Django ne sont plus maintenues et le stockage gratuit de Render n'est pas permanent.
+Sur la branche master, si les tests réussissent :
+
+1. L'image Docker est construite et publiée sur Docker Hub.
+2. Le déploiement est déclenché sur Render.
+3. La nouvelle version du site est mise en ligne.
+
+Le déploiement nécessite un compte Docker Hub, un service Render
+et la configuration des secrets dans GitHub Actions.
+
+Pour plus de détails, consulter le [guide de déploiement](docs/deploiement.rst).
+
+Sentry permet de surveiller les erreurs de l'application.
+
+Ce site est une démonstration : les versions de Python et Django
+ne sont plus maintenues et le stockage gratuit de Render n'est pas permanent.

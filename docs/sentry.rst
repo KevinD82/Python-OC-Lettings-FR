@@ -11,6 +11,8 @@ visibles dans le terminal et sur Render :
 Pour activer Sentry, renseigner SENTRY_DSN avec le DSN du projet Sentry,
 SENTRY_ENABLED=True et SENTRY_ENVIRONMENT (development ou production).
 L'intégration utilise DjangoIntegration et LoggingIntegration.
+Les logs INFO et WARNING permettent de conserver le contexte.
+Les logs ERROR et CRITICAL déclenchent un événement dans Sentry.
 
 Pour vérifier l'envoi d'un événement dans un environnement de test :
 
