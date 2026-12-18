@@ -30,3 +30,7 @@ oc-lettings-site.sqlite3
 
 # Configuration du pipeline CI/CD
 .github/
+
+# Documentation (construite séparément par Read the Docs)
+docs/
+.readthedocs.yaml
